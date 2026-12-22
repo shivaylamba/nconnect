@@ -32,6 +32,9 @@ concurrency:
 jobs:
   sync:
     name: Sync site models
+    # Only the repository nconnect.sh deploys from. Forks have no NEBIUS_API_KEY,
+    # and an update made in a fork never reaches the site.
+    if: github.repository == 'Studio1-OSS/nconnect'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
